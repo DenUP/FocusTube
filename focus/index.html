@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>FocusTube</title>
+<link rel="stylesheet" href="popup.css">
+<header><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#a5efbe"/><path d="M12 8L24 16L12 24Z" fill="#10251d"/></svg> FocusTube</header>
+<main>
+<label class="master">Режим учёбы<input id="enabled" type="checkbox" role="switch"></label>
+<p id="status" role="status"></p>
+<fieldset disabled>
+<legend>Что скрыть на YouTube</legend>
+<label>Shorts<input id="shorts" type="checkbox" role="switch"></label>
+<label>Ленту на главной<input id="home" type="checkbox" role="switch"></label>
+<label>Рекомендации под видео и сбоку<input id="related" type="checkbox" role="switch"></label>
+<label>Комментарии<input id="comments" type="checkbox" role="switch"></label>
+</fieldset>
+</main>
+<footer><a href="../popup.html">Панель DeArrow <span>→</span></a>
+<button id="options">Настройки заголовков и обложек <span>↗</span></button></footer>
+<script src="popup.js"></script>
+</html>
