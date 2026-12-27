@@ -40,3 +40,26 @@ test('popup restores settings and writes selected filters', async () => {
   assert.equal(nodes.fieldset.disabled,false);
   assert.deepEqual({...saved},{enabled:true,shorts:true,home:true,related:true,comments:false});
 });
+
+import { withFreeBuild } from './free-build.mjs';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+test('free build works with fresh and existing config and restores it on failure', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'focus-build-'));
+  t.after(() => rmSync(dir, {recursive:true, force:true}));
+  mkdirSync(join(dir,'src'));
+  writeFileSync(join(dir,'src/background.ts'), '!CompileConfig["freeAccess"]');
+  const file = join(dir,'config.json');
+  writeFileSync(file+'.example', '{}');
+  withFreeBuild(dir, () => assert.equal(JSON.parse(readFileSync(file)).freeAccess,true));
+  assert.equal(existsSync(file),false);
+  const old = '{"freeAccess":false,"serverAddress":"custom"}';
+  writeFileSync(file, old);
+  assert.throws(() => withFreeBuild(dir, () => {
+    assert.deepEqual(JSON.parse(readFileSync(file)), {freeAccess:true, serverAddress:'custom'});
+    throw Error('webpack failed');
+  }), /webpack failed/);
+  assert.equal(readFileSync(file,'utf8'), old);
+});
