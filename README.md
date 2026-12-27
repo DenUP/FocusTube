@@ -12,6 +12,8 @@
 
 ## Сборка из исходников
 
+На Windows с установленными Git и Node.js 22 можно скачать [ZIP исходников](https://github.com/DenUP/FocusTube/archive/refs/heads/master.zip), распаковать и запустить build-windows.cmd. Скрипт скачает текущую ветку в FocusTube-source и после сборки откроет папку для установки. Для повторной сборки запускайте скрипт из FocusTube-source.
+
 Нужны Git, Node.js 22 и npm. В терминале выполните
 
 ```sh

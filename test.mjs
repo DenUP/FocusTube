@@ -26,3 +26,17 @@ test('settings, SPA navigation and disabling', async () => {
   change({focusTube:{}},'local');
   assert.equal(attrs.size,0);
 });
+test('popup restores settings and writes selected filters', async () => {
+  const inputs = ['enabled','shorts','home','related','comments'].map(id=>({id}));
+  const nodes = Object.fromEntries(inputs.map(input=>['#'+input.id,input]));
+  const document = {querySelectorAll:()=>inputs,querySelector:k=>nodes[k]??={}};
+  let saved;
+  const chrome = {storage:{local:{get:async()=>({}),set:async o=>{saved=o.focusTube}}}};
+  vm.runInNewContext(readFileSync('focus/popup.js','utf8'),{document,chrome});
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(nodes.fieldset.disabled,true);
+  inputs[0].checked=true;
+  await inputs[0].onchange();
+  assert.equal(nodes.fieldset.disabled,false);
+  assert.deepEqual({...saved},{enabled:true,shorts:true,home:true,related:true,comments:false});
+});
